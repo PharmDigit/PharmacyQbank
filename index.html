@@ -42,18 +42,19 @@
   --shadow:0 1px 2px rgba(20,30,50,.05),0 6px 20px rgba(20,30,50,.06);
   --r:14px; --r-sm:9px;
   --c:#1d3557; --c-soft:#e8edf5;
+  --cnt:#b93c05; --cnt-soft:#ffedd9;
 }
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
   --bg:#0f141b; --surface:#171e29; --sunk:#1d2633; --line:#2a3443; --line-strong:#3a4658;
   --fg:#e8ecf2; --muted:#a0a9b8; --faint:#76808f;
   --ok:#4cc38a; --ok-soft:#14301f; --bad:#ff8a80; --bad-soft:#3a1714; --flag:#f5a952; --flag-soft:#33240f;
-  --brand:#cfd9ea; --shadow:0 1px 2px rgba(0,0,0,.3);
+  --brand:#cfd9ea; --shadow:0 1px 2px rgba(0,0,0,.3); --cnt:#ffb066; --cnt-soft:#3a2410;
 }}
 :root[data-theme="dark"]{
   --bg:#0f141b; --surface:#171e29; --sunk:#1d2633; --line:#2a3443; --line-strong:#3a4658;
   --fg:#e8ecf2; --muted:#a0a9b8; --faint:#76808f;
   --ok:#4cc38a; --ok-soft:#14301f; --bad:#ff8a80; --bad-soft:#3a1714; --flag:#f5a952; --flag-soft:#33240f;
-  --brand:#cfd9ea; --shadow:0 1px 2px rgba(0,0,0,.3);
+  --brand:#cfd9ea; --shadow:0 1px 2px rgba(0,0,0,.3); --cnt:#ffb066; --cnt-soft:#3a2410;
 }
 *{box-sizing:border-box}
 html,body{margin:0}
@@ -133,11 +134,12 @@ h1,h2,h3{font-family:var(--f-display);letter-spacing:-.01em;margin:0}
 .chgroup + .chgroup{margin-top:14px}
 .chgroup-h{display:flex;align-items:center;gap:10px;font-size:12.5px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);padding:6px 0;border-bottom:1px solid var(--line);margin-bottom:4px}
 .chlist{max-height:520px;overflow:auto;padding-right:4px;margin-right:-4px}
-.chcols{position:sticky;top:0;z-index:1;display:flex;justify-content:space-between;background:var(--surface);padding:0 6px 6px;font-size:13px;font-weight:700;color:var(--muted)}
+.chcols{position:sticky;top:0;z-index:1;display:flex;justify-content:space-between;align-items:center;background:var(--surface);padding:0 10px 6px 6px;font-size:13px;font-weight:700;color:var(--muted)}
 .ch{display:flex;align-items:center;gap:10px;padding:7px 6px;border-radius:8px;cursor:pointer;font-size:15px}
 .ch:hover{background:var(--sunk)}
 .ch .nm{flex:1;min-width:0}
-.ch .ct{font-size:13px;color:var(--faint);font-variant-numeric:tabular-nums}
+.chcols .cq{color:var(--cnt);background:var(--cnt-soft);border-radius:999px;padding:2px 10px;margin-right:-4px}
+.ch .ct{font-size:14px;font-weight:700;color:var(--cnt);font-variant-numeric:tabular-nums}
 input[type=checkbox]{width:18px;height:18px;accent-color:var(--c);flex:none;margin:0;cursor:pointer}
 .seg{display:flex;flex-wrap:wrap;gap:6px}
 .seg button{border:1px solid var(--line-strong);background:var(--surface);border-radius:999px;padding:6px 13px;font-size:14px;font-weight:600}
@@ -259,14 +261,14 @@ footer.site{border-top:1px solid var(--line);padding:22px 0 30px;color:var(--mut
 @media (max-width:640px){.seo-grid{grid-template-columns:1fr}}
 .seo-note{font-size:13.5px}
 footer.site a{color:var(--muted)}
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) :is(.mod .go,.mod .ic,.mod .aud,.mtitle .ic,.linkbtn,.chip,.selnote,.ch .ct .fr){color:color-mix(in srgb,var(--c) 62%,white)}}
-:root[data-theme="dark"] :is(.mod .go,.mod .ic,.mod .aud,.mtitle .ic,.linkbtn,.chip,.selnote,.ch .ct .fr){color:color-mix(in srgb,var(--c) 62%,white)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) :is(.mod .go,.mod .ic,.mod .aud,.mtitle .ic,.linkbtn,.chip,.selnote){color:color-mix(in srgb,var(--c) 62%,white)}}
+:root[data-theme="dark"] :is(.mod .go,.mod .ic,.mod .aud,.mtitle .ic,.linkbtn,.chip,.selnote){color:color-mix(in srgb,var(--c) 62%,white)}
 
 /* access / checkout */
 .accbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:18px;padding:12px 16px;border-radius:var(--r);border:1px solid var(--c);background:var(--c-soft);font-size:15px}
 .accbar .sp{flex:1}
 .accbar.ok{border-color:var(--ok);background:var(--ok-soft)}
-.ch .ct .fr{color:var(--c);font-weight:700}
+.ch .ct .fr{color:inherit;font-weight:700}
 .mod .aud{font-size:13.5px;font-weight:700;color:var(--c);margin-top:3px}
 .freetag{display:inline-block;font-size:11px;font-weight:700;padding:1px 7px;border-radius:999px;background:var(--c);color:#fff;margin-left:6px;vertical-align:1px}
 .ch.locked{all:unset;box-sizing:border-box;width:100%;display:flex;align-items:center;gap:10px;padding:7px 6px;border-radius:8px;cursor:pointer;font-size:15px;color:var(--faint)}
@@ -707,7 +709,7 @@ function renderBuilder(){
     ab.className='accbar'; ab.innerHTML=`<span><b>Free trial:</b> ${CONFIG.FREE_PER_BANK} questions from <b>${B.freeCh.map(id=>esc(B.chMap[id].name)).join('</b> and <b>')}</b>, no sign-up needed (${used} answered). Unlock all ${fmt(B.total)} questions from ${money(fromPrice(B.id))}${soldAlone(B.id)?'':' with the all-access pass'}.</span><span class="sp"></span><button class="btn primary sm" id="unlockBtn">Unlock ${esc(B.name)}</button>`;
     $('unlockBtn').onclick=()=>openUnlock(B.id); }
   // chapters
-  $('chList').innerHTML = '<div class="chcols"><span>Chapter</span><span>Number of questions</span></div>' + B.groups.map((g,gi)=>{
+  $('chList').innerHTML = '<div class="chcols"><span>Chapter</span><span class="cq">Number of questions</span></div>' + B.groups.map((g,gi)=>{
     const gch = g.ch.filter(id=>open||frc[id]);
     const all = gch.length && gch.every(id=>c.ch.has(id)), some = gch.some(id=>c.ch.has(id));
     const head = g.name ? !gch.length ? `<div class="chgroup-h"><span>${esc(g.name)}</span></div>` : `<label class="chgroup-h"><input type="checkbox" data-g="${gi}" ${all?'checked':''} ${!all&&some?'data-ind="1"':''}><span>${esc(g.name)}</span></label>` : '';
