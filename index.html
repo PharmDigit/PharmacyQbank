@@ -328,6 +328,26 @@ footer.site a{color:var(--muted)}
 .pc-mobile{display:none;margin-top:14px}
 .pc-mobile .pcrush{margin-left:0}
 @media (max-width:860px){ .top .pcrush{display:none} .pc-mobile{display:block} }
+/* PharmDigit link next to the PharmCrush badge */
+.pdlink{position:relative;display:inline-flex;align-items:center;gap:9px;padding:5px 18px 5px 6px;margin-left:12px;border-radius:999px;background:#e6f7f4;border:1.5px solid #5bb8ad;text-decoration:none;line-height:1.15;white-space:nowrap;transition:transform .15s}
+.pdlink:hover{transform:translateY(-1px)}
+.pdlink .pd-ic{width:32px;height:32px;flex:none;border-radius:9px;background:#0d9488;color:#fff;display:grid;place-items:center;font-weight:700;font-size:13px}
+.pdlink .pd-t{display:flex;flex-direction:column}
+.pdlink .pd-t b{font-size:14.5px;font-weight:800;color:#0d4b57;font-family:var(--f-display)}
+.pdlink .pd-t small{font-size:12px;color:#5a6475;font-weight:600}
+.pdlink .pc-new{position:absolute;top:-9px;right:-8px;background:#e11d48;color:#fff;font-size:10.5px;font-weight:800;letter-spacing:.04em;padding:2px 7px;border-radius:999px;box-shadow:0 2px 6px rgba(225,29,72,.35);animation:pcBlink 1.2s steps(1,end) infinite}
+.pdlink:hover .pc-new{animation-play-state:paused}
+@media (prefers-reduced-motion:reduce){.pdlink .pc-new{animation:none}}
+#vMod .top .by{display:none}
+@media (max-width:1020px){.top .pdlink .pd-t small{display:none}#vHome .top .by,#vRes .top .by{display:none}}
+.pcrush,.pdlink{flex:none}
+#vMod .top .pcrush{margin-left:0}
+#vMod .top .pdlink{margin-left:4px}
+#vMod .top .btn.ghost{padding-left:8px;padding-right:8px}
+@media (max-width:1035px){#vMod .top .pdlink .pd-t{display:none}#vMod .top .pdlink{padding:5px 6px}}
+@media (max-width:930px){.top .pdlink .pd-t{display:none}.top .pdlink{padding:5px 6px}#vMod .top .pcrush .pc-t{display:none}#vMod .top .pcrush{padding-right:6px}}
+@media (max-width:860px){.top .pdlink{display:none}.pc-mobile .pdlink{margin-left:14px}}
+@media (max-width:430px){.pc-mobile{display:flex;flex-wrap:wrap;gap:14px}.pc-mobile .pdlink{margin-left:0}}
 .modal .box.wide{max-width:760px}
 .guide h3{font-size:16.5px;font-family:var(--f-body);font-weight:700;margin:20px 0 6px;color:var(--brand)}
 .guide p,.guide li{font-size:14.5px;line-height:1.6}
@@ -357,7 +377,7 @@ footer.site a{color:var(--muted)}
 <section id="vHome">
   <header class="top"><div class="wrap">
     <div class="logo"><a class="home" href="#/"><img class="mark" src="favicon.svg" alt="" width="30" height="30"><b>PharmacyQBank</b></a><a class="by" href="https://www.pharmdigit.com" target="_blank" rel="noopener">by PharmDigit</a></div>
-    <a class="pcrush" href="https://www.top300medications.com" target="_blank" rel="noopener" aria-label="PharmCrush: Top 300 Drugs Game, free to play"><img class="pc-ic" src="pharmcrush-icon.png" alt="" width="32" height="32"><span class="pc-t"><b>Top 300 Drugs Game</b><small>PharmCrush · free to play ▸</small></span><span class="pc-new">NEW</span></a>
+    <a class="pcrush" href="https://www.top300medications.com" target="_blank" rel="noopener" aria-label="PharmCrush: Top 300 Drugs Game, free to play"><img class="pc-ic" src="pharmcrush-icon.png" alt="" width="32" height="32"><span class="pc-t"><b>Top 300 Drugs Game</b><small>PharmCrush · free to play ▸</small></span><span class="pc-new">NEW</span></a><a class="pdlink" href="https://www.pharmdigit.com/" target="_blank" rel="noopener" aria-label="New: PharmDigit learning apps. Opens pharmdigit.com"><span class="pd-ic" aria-hidden="true">Px</span><span class="pd-t"><b>PharmDigit</b><small>9 learning apps ▸</small></span><span class="pc-new">NEW</span></a>
     <div class="sp"></div>
     <button class="btn ghost guidebtn" data-guide aria-label="User guide and disclaimer"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 4h6a4 4 0 0 1 4 4v12a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v12a3 3 0 0 1 3-3h7z"/></svg><span>User guide</span></button>
     <button class="btn" data-signin>Sign in</button>
@@ -368,7 +388,7 @@ footer.site a{color:var(--muted)}
         <h1>Choose a question bank</h1>
         <p>Questions only. Pick a module, build a test, and track how you're doing.</p>
         <p class="learn">For learning modules, please visit <a href="https://www.pharmdigit.com" target="_blank" rel="noopener">pharmdigit.com</a></p>
-        <div class="pc-mobile"><a class="pcrush" href="https://www.top300medications.com" target="_blank" rel="noopener" aria-label="PharmCrush: Top 300 Drugs Game, free to play"><img class="pc-ic" src="pharmcrush-icon.png" alt="" width="32" height="32"><span class="pc-t"><b>Top 300 Drugs Game</b><small>PharmCrush · free to play ▸</small></span><span class="pc-new">NEW</span></a></div>
+        <div class="pc-mobile"><a class="pcrush" href="https://www.top300medications.com" target="_blank" rel="noopener" aria-label="PharmCrush: Top 300 Drugs Game, free to play"><img class="pc-ic" src="pharmcrush-icon.png" alt="" width="32" height="32"><span class="pc-t"><b>Top 300 Drugs Game</b><small>PharmCrush · free to play ▸</small></span><span class="pc-new">NEW</span></a><a class="pdlink" href="https://www.pharmdigit.com/" target="_blank" rel="noopener" aria-label="New: PharmDigit learning apps. Opens pharmdigit.com"><span class="pd-ic" aria-hidden="true">Px</span><span class="pd-t"><b>PharmDigit</b><small>9 learning apps ▸</small></span><span class="pc-new">NEW</span></a></div>
       </div>
       <picture class="hero-logo">
         <source srcset="pharmacyqbank-logo-900.webp" type="image/webp">
@@ -401,7 +421,7 @@ footer.site a{color:var(--muted)}
 <section id="vMod" class="hidden">
   <header class="top"><div class="wrap">
     <div class="logo"><a class="home" href="#/"><img class="mark" src="favicon.svg" alt="" width="30" height="30"><b>PharmacyQBank</b></a><a class="by" href="https://www.pharmdigit.com" target="_blank" rel="noopener">by PharmDigit</a></div>
-    <a class="pcrush" href="https://www.top300medications.com" target="_blank" rel="noopener" aria-label="PharmCrush: Top 300 Drugs Game, free to play"><img class="pc-ic" src="pharmcrush-icon.png" alt="" width="32" height="32"><span class="pc-t"><b>Top 300 Drugs Game</b><small>PharmCrush · free to play ▸</small></span><span class="pc-new">NEW</span></a>
+    <a class="pcrush" href="https://www.top300medications.com" target="_blank" rel="noopener" aria-label="PharmCrush: Top 300 Drugs Game, free to play"><img class="pc-ic" src="pharmcrush-icon.png" alt="" width="32" height="32"><span class="pc-t"><b>Top 300 Drugs Game</b><small>PharmCrush · free to play ▸</small></span><span class="pc-new">NEW</span></a><a class="pdlink" href="https://www.pharmdigit.com/" target="_blank" rel="noopener" aria-label="New: PharmDigit learning apps. Opens pharmdigit.com"><span class="pd-ic" aria-hidden="true">Px</span><span class="pd-t"><b>PharmDigit</b><small>9 learning apps ▸</small></span><span class="pc-new">NEW</span></a>
     <div class="sp"></div>
     <button class="btn ghost" data-allpass>All-access pass</button>
     <button class="btn ghost guidebtn" data-guide aria-label="User guide and disclaimer"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 4h6a4 4 0 0 1 4 4v12a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v12a3 3 0 0 1 3-3h7z"/></svg><span>User guide</span></button>
@@ -479,7 +499,7 @@ footer.site a{color:var(--muted)}
 <section id="vRes" class="hidden">
   <header class="top"><div class="wrap">
     <div class="logo"><a class="home" href="#/"><img class="mark" src="favicon.svg" alt="" width="30" height="30"><b>PharmacyQBank</b></a><a class="by" href="https://www.pharmdigit.com" target="_blank" rel="noopener">by PharmDigit</a></div>
-    <a class="pcrush" href="https://www.top300medications.com" target="_blank" rel="noopener" aria-label="PharmCrush: Top 300 Drugs Game, free to play"><img class="pc-ic" src="pharmcrush-icon.png" alt="" width="32" height="32"><span class="pc-t"><b>Top 300 Drugs Game</b><small>PharmCrush · free to play ▸</small></span><span class="pc-new">NEW</span></a>
+    <a class="pcrush" href="https://www.top300medications.com" target="_blank" rel="noopener" aria-label="PharmCrush: Top 300 Drugs Game, free to play"><img class="pc-ic" src="pharmcrush-icon.png" alt="" width="32" height="32"><span class="pc-t"><b>Top 300 Drugs Game</b><small>PharmCrush · free to play ▸</small></span><span class="pc-new">NEW</span></a><a class="pdlink" href="https://www.pharmdigit.com/" target="_blank" rel="noopener" aria-label="New: PharmDigit learning apps. Opens pharmdigit.com"><span class="pd-ic" aria-hidden="true">Px</span><span class="pd-t"><b>PharmDigit</b><small>9 learning apps ▸</small></span><span class="pc-new">NEW</span></a>
   </div></header>
   <div class="res" id="resBody"></div>
 </section>
