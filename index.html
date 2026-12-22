@@ -567,7 +567,7 @@ const CONFIG = {
   FREE_PER_BANK: 25,
   SUPPORT: 'support@pharmdigit.com',
   PLANS: { semester:{ label:'Semester pass', months:6 }, annual:{ label:'Annual pass', months:12 } },
-  AMOUNT: { single:{ semester:9.99, annual:14.99 }, all:{ semester:29.99, annual:44.99 } },
+  AMOUNT: { single:{ semester:9.99, annual:14.99 }, all:{ semester:49.99, annual:89.99 } },
   // A bank with empty price IDs is sold only through the all-access pass. Paste its two Stripe price IDs here
   // (and add them to PRICES on the server) to switch on its own Semester and Annual passes.
   PRICE_IDS: {
@@ -577,10 +577,10 @@ const CONFIG = {
     pk:      { semester:'price_1UWLZzRpvhB9DoxSnNtq7WQ0', annual:'price_1UWLb5RpvhB9DoxS8GdtuLV2' },
     calc:    { semester:'price_1UWLTaRpvhB9DoxSrS1POCog', annual:'price_1UWLUWRpvhB9DoxSA9ByiqFt' },
     rx:      { semester:'price_1UWLcKRpvhB9DoxSR2YleSg6', annual:'price_1UWLdNRpvhB9DoxSO03Gs2Tb' },
-    biochem:   { semester:'', annual:'' },
-    actionadv: { semester:'', annual:'' },
-    law:       { semester:'', annual:'' },
-    all:     { semester:'price_1UWLeuRpvhB9DoxS12f7XRyM', annual:'price_1UWLfrRpvhB9DoxSmWmrrPc2' }
+    biochem:   { semester:'price_1UpXB8RpvhB9DoxS71NfF9f1', annual:'price_1UpXBjRpvhB9DoxSO69LG6vL' },
+    actionadv: { semester:'price_1UpXCGRpvhB9DoxSA8POXMZ6', annual:'price_1UpXCkRpvhB9DoxSPooybePb' },
+    law:       { semester:'price_1UpXDuRpvhB9DoxSblra7WRf', annual:'price_1UpXEORpvhB9DoxSLgDzBhUS' },
+    all:     { semester:'price_1UpXGyRpvhB9DoxSAn4oylg4', annual:'price_1UpXI2RpvhB9DoxS7z0W7yXR' }
   }
 };
 const TEST = /[?&]test=1\b/.test(location.search);
