@@ -707,7 +707,7 @@ function renderBuilder(){
     ab.className='accbar'; ab.innerHTML=`<span><b>Free trial:</b> ${CONFIG.FREE_PER_BANK} questions from <b>${B.freeCh.map(id=>esc(B.chMap[id].name)).join('</b> and <b>')}</b>, no sign-up needed (${used} answered). Unlock all ${fmt(B.total)} questions from ${money(fromPrice(B.id))}${soldAlone(B.id)?'':' with the all-access pass'}.</span><span class="sp"></span><button class="btn primary sm" id="unlockBtn">Unlock ${esc(B.name)}</button>`;
     $('unlockBtn').onclick=()=>openUnlock(B.id); }
   // chapters
-  $('chList').innerHTML = '<div class="chcols"><span>Chapter</span><span>Questions</span></div>' + B.groups.map((g,gi)=>{
+  $('chList').innerHTML = '<div class="chcols"><span>Chapter</span><span>Number of questions</span></div>' + B.groups.map((g,gi)=>{
     const gch = g.ch.filter(id=>open||frc[id]);
     const all = gch.length && gch.every(id=>c.ch.has(id)), some = gch.some(id=>c.ch.has(id));
     const head = g.name ? !gch.length ? `<div class="chgroup-h"><span>${esc(g.name)}</span></div>` : `<label class="chgroup-h"><input type="checkbox" data-g="${gi}" ${all?'checked':''} ${!all&&some?'data-ind="1"':''}><span>${esc(g.name)}</span></label>` : '';
