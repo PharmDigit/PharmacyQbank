@@ -577,7 +577,7 @@ const LIVE = {
     const priceId=CONFIG.PRICE_IDS[bid][plan], token=await this.auth.currentUser.getIdToken();
     let r, body={};
     try{ r=await fetch(CONFIG.CHECKOUT_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+token},
-      body:JSON.stringify({ priceId, app:'pharmqbank', bank:bid, returnUrl: location.origin+location.pathname })}); }
+      body:JSON.stringify({ priceId, promoCode: (window.PDPROMO && PDPROMO.code) || undefined, app:'pharmqbank', bank:bid, returnUrl: location.origin+location.pathname })}); }
     catch(e){ throw new Error('Could not reach the checkout service. Check your connection and try again. You were not charged.'); }
     try{ body=await r.json(); }catch(e){}
     if(!r.ok || !body.url) throw new Error(body.error || 'Checkout could not start. You were not charged. Please try again.');
@@ -670,6 +670,7 @@ function buy(bid, plan){
     <ul class="passes"><li><span>${esc(productName(bid))} · ${P.label}</span><b>${money(amt)}</b></li>
       <li><span>Access</span><span>${P.months} months${cur?' added after '+dstr(cur):' from today'}</span></li>
       <li><span>Account</span><span>${esc(ST.user.email)}</span></li></ul>
+    ${window.PDPROMO ? PDPROMO.html() : ''}
     <label class="agree"><input type="checkbox" id="agreeChk"><span>I have read and agree to the <a href="#" data-guide-disc>User guide &amp; disclaimer</a>. PharmacyQBank is an educational study tool and is not a substitute for professional judgment or official exam materials.</span></label>
     <div class="err" id="payErr" role="alert"></div>
     <button class="btn primary" id="payBtn" disabled style="width:100%;justify-content:center;padding:12px">Agree &amp; continue to secure checkout</button>
