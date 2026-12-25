@@ -38,6 +38,53 @@ r();window.addEventListener('hashchange',r);})();
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/qbank.css?v=e8532c33">
+<style>
+.pdpromo{border:1px dashed #0d9488;border-radius:12px;padding:12px 14px;margin:12px 0;text-align:left}
+.pdpromo label{display:block;font-weight:600;font-size:14px;margin:0 0 6px}
+.pdpromo-row{display:flex;gap:8px;flex-wrap:wrap}
+.pdpromo-row input{flex:1 1 150px;min-width:0;border:1px solid #94a3b8;border-radius:8px;padding:9px 11px;font:inherit;font-size:15px;background:#fff;color:#111827;text-transform:uppercase}
+.pdpromo-row input::placeholder{text-transform:none;color:#6b7280}
+.pdpromo-row button{border:0;border-radius:8px;padding:9px 13px;font:inherit;font-size:14px;font-weight:600;background:#b91c1c;color:#fff;cursor:pointer}
+.pdpromo-row button:hover{background:#991b1b}
+.pdpromo p{font-size:13px;line-height:1.5;margin:8px 0 0}
+.pdx-box .pdx-legal{max-height:min(24vh,240px)!important}
+@media(max-width:600px){.pdx-box .pdx-legal{max-height:17vh!important}}
+</style>
+<script>
+/* Discount code box, shown on every purchase confirmation. The code is checked by the checkout server and by Stripe.
+   To change the sale: edit SALE here and on the other pages, and the coupon in Stripe. The sale text hides itself after END. */
+window.PDPROMO = (function () {
+  var SALE = { code: 'BACKTOSCHOOL', text: '<b>Back to School Sale:</b> 50% off through February 28, 2027.' };
+  var END = Date.UTC(2027, 2, 1, 5, 59, 59);   // Feb 28, 2027, 11:59 PM Central
+  var P = { code: '', END: END, active: function () { return Date.now() <= END; } };
+  P.html = function () {
+    var v = String(P.code).replace(/[^A-Za-z0-9_-]/g, ''), on = P.active();
+    return '<div class="pdpromo"><label for="pdpromo-in">Discount code (optional)</label><div class="pdpromo-row">' +
+      '<input id="pdpromo-in" type="text" maxlength="40" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Enter code" value="' + v + '">' +
+      (on ? '<button type="button" data-pdpromo-use>Use ' + SALE.code + '</button>' : '') + '</div>' +
+      '<p id="pdpromo-msg" role="status">' + msg(v, on) + '</p></div>';
+  };
+  function msg(v, on) { return v ? 'Your discount will show on Stripe’s page before you pay.' : on ? SALE.text : 'If you have a code, enter it here.'; }
+  function set(v) { P.code = String(v || '').trim().toUpperCase(); var m = document.getElementById('pdpromo-msg'); if (m) m.innerHTML = msg(P.code, P.active()); }
+  document.addEventListener('input', function (e) { if (e.target && e.target.id === 'pdpromo-in') set(e.target.value); });
+  document.addEventListener('click', function (e) {
+    if (!e.target.closest || !e.target.closest('[data-pdpromo-use]')) return;
+    var i = document.getElementById('pdpromo-in'); if (i) i.value = SALE.code; set(SALE.code);
+  });
+  return P;
+})();
+</script>
+<style>
+.bts{display:flex;align-items:center;justify-content:center;gap:8px 14px;flex-wrap:wrap;position:relative;background:#7f1d1d;color:#fff;padding:11px 46px;font-size:15px;line-height:1.45;text-align:center}
+.bts[hidden]{display:none}
+.bts b{font-weight:700}
+.bts-badge{background:#fde047;color:#7f1d1d;font-weight:800;border-radius:99px;padding:3px 12px;white-space:nowrap;animation:btsflash 1.3s ease-in-out infinite}
+.bts-code{font:inherit;font-weight:800;letter-spacing:.04em;color:#fff;background:transparent;border:1.5px dashed #fde047;border-radius:7px;padding:2px 9px;cursor:pointer}
+.bts-end{font-weight:600;color:#fde68a}
+.bts-x{position:absolute;right:8px;top:50%;transform:translateY(-50%);width:32px;height:32px;border:0;background:transparent;color:#fff;font-size:21px;line-height:1;cursor:pointer}
+@keyframes btsflash{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.35;transform:scale(.94)}}
+@media(prefers-reduced-motion:reduce){.bts-badge{animation:none}}
+</style>
 </head>
 <body>
 <div class="banner hidden" id="banner"></div>
@@ -50,6 +97,26 @@ r();window.addEventListener('hashchange',r);})();
     <button class="btn ghost guidebtn" data-guide aria-label="User guide and disclaimer"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 4h6a4 4 0 0 1 4 4v12a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v12a3 3 0 0 1 3-3h7z"/></svg><span>User guide</span></button>
     <button class="btn" data-signin>Sign in</button>
   </div></header>
+<div class="bts" id="bts" role="region" aria-label="Back to School Sale" hidden>
+  <span class="bts-badge">50% OFF</span>
+  <span><b>Back to School Sale</b> · any question bank or all nine with code <button class="bts-code" type="button" id="btsCode" title="Copy code">BACKTOSCHOOL</button></span>
+  <span class="bts-end" id="btsEnd">Ends February 28, 2027</span>
+  <button class="bts-x" type="button" id="btsX" aria-label="Hide sale banner">×</button>
+</div>
+<script>
+(function () {
+  var b = document.getElementById('bts'), left = Math.floor((PDPROMO.END - Date.now()) / 864e5), hid = false;
+  try { hid = sessionStorage.getItem('bts_hide') === '1'; } catch (e) {}
+  if (!PDPROMO.active() || hid) return;
+  document.getElementById('btsEnd').textContent = 'Ends February 28, 2027 · ' + (left > 1 ? left + ' days left' : left === 1 ? '1 day left' : 'last day');
+  b.hidden = false;
+  document.getElementById('btsX').onclick = function () { b.hidden = true; try { sessionStorage.setItem('bts_hide', '1'); } catch (e) {} };
+  document.getElementById('btsCode').onclick = function () {
+    var c = this; if (!navigator.clipboard) return;
+    navigator.clipboard.writeText('BACKTOSCHOOL').then(function () { c.textContent = 'Copied!'; setTimeout(function () { c.textContent = 'BACKTOSCHOOL'; }, 1500); }, function () {});
+  };
+})();
+</script>
   <main class="wrap">
     <div class="hero">
       <div class="hero-txt">
@@ -99,6 +166,6 @@ r();window.addEventListener('hashchange',r);})();
 
 <script>window.QB_PAGE='';</script>
 <script src="/banks/meta.js?v=e4576994"></script>
-<script src="/qbank.js?v=81e9c838"></script>
+<script src="/qbank.js?v=b7ede0a0"></script>
 </body>
 </html>

@@ -17,6 +17,42 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/qbank.css?v=e8532c33">
+<style>
+.pdpromo{border:1px dashed #0d9488;border-radius:12px;padding:12px 14px;margin:12px 0;text-align:left}
+.pdpromo label{display:block;font-weight:600;font-size:14px;margin:0 0 6px}
+.pdpromo-row{display:flex;gap:8px;flex-wrap:wrap}
+.pdpromo-row input{flex:1 1 150px;min-width:0;border:1px solid #94a3b8;border-radius:8px;padding:9px 11px;font:inherit;font-size:15px;background:#fff;color:#111827;text-transform:uppercase}
+.pdpromo-row input::placeholder{text-transform:none;color:#6b7280}
+.pdpromo-row button{border:0;border-radius:8px;padding:9px 13px;font:inherit;font-size:14px;font-weight:600;background:#b91c1c;color:#fff;cursor:pointer}
+.pdpromo-row button:hover{background:#991b1b}
+.pdpromo p{font-size:13px;line-height:1.5;margin:8px 0 0}
+.pdx-box .pdx-legal{max-height:min(24vh,240px)!important}
+@media(max-width:600px){.pdx-box .pdx-legal{max-height:17vh!important}}
+</style>
+<script>
+/* Discount code box, shown on every purchase confirmation. The code is checked by the checkout server and by Stripe.
+   To change the sale: edit SALE here and on the other pages, and the coupon in Stripe. The sale text hides itself after END. */
+window.PDPROMO = (function () {
+  var SALE = { code: 'BACKTOSCHOOL', text: '<b>Back to School Sale:</b> 50% off through February 28, 2027.' };
+  var END = Date.UTC(2027, 2, 1, 5, 59, 59);   // Feb 28, 2027, 11:59 PM Central
+  var P = { code: '', END: END, active: function () { return Date.now() <= END; } };
+  P.html = function () {
+    var v = String(P.code).replace(/[^A-Za-z0-9_-]/g, ''), on = P.active();
+    return '<div class="pdpromo"><label for="pdpromo-in">Discount code (optional)</label><div class="pdpromo-row">' +
+      '<input id="pdpromo-in" type="text" maxlength="40" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Enter code" value="' + v + '">' +
+      (on ? '<button type="button" data-pdpromo-use>Use ' + SALE.code + '</button>' : '') + '</div>' +
+      '<p id="pdpromo-msg" role="status">' + msg(v, on) + '</p></div>';
+  };
+  function msg(v, on) { return v ? 'Your discount will show on Stripe’s page before you pay.' : on ? SALE.text : 'If you have a code, enter it here.'; }
+  function set(v) { P.code = String(v || '').trim().toUpperCase(); var m = document.getElementById('pdpromo-msg'); if (m) m.innerHTML = msg(P.code, P.active()); }
+  document.addEventListener('input', function (e) { if (e.target && e.target.id === 'pdpromo-in') set(e.target.value); });
+  document.addEventListener('click', function (e) {
+    if (!e.target.closest || !e.target.closest('[data-pdpromo-use]')) return;
+    var i = document.getElementById('pdpromo-in'); if (i) i.value = SALE.code; set(SALE.code);
+  });
+  return P;
+})();
+</script>
 </head>
 <body>
 <div class="banner hidden" id="banner"></div>
@@ -134,6 +170,6 @@
 <script>window.QB_PAGE='calc';</script>
 <script src="/banks/meta.js?v=e4576994"></script>
 <script src="/banks/calc.js?v=f86d63ec"></script>
-<script src="/qbank.js?v=81e9c838"></script>
+<script src="/qbank.js?v=b7ede0a0"></script>
 </body>
 </html>
