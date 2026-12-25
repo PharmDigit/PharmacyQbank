@@ -85,20 +85,20 @@ const CONFIG = {
   FREE_PER_BANK: 25,
   SUPPORT: 'support@pharmdigit.com',
   PLANS: { semester:{ label:'Semester pass', months:6 }, annual:{ label:'Annual pass', months:12 } },
-  AMOUNT: { single:{ semester:9.99, annual:14.99 }, all:{ semester:49.99, annual:89.99 } },
+  AMOUNT: { single:{ semester:19.99, annual:29.99 }, all:{ semester:79.99, annual:129.99 } },
   // A bank with empty price IDs is sold only through the all-access pass. Paste its two Stripe price IDs here
   // (and add them to PRICES on the server) to switch on its own Semester and Annual passes.
   PRICE_IDS: {
-    dosage:  { semester:'price_1UWLPtRpvhB9DoxSwr6sWIjl', annual:'price_1UWLRoRpvhB9DoxSD4Rv0Uax' },
-    therapy: { semester:'price_1UWLVbRpvhB9DoxSqMckO6hK', annual:'price_1UWLWmRpvhB9DoxS318ns8e3' },
-    action:  { semester:'price_1UWLXeRpvhB9DoxSBet1nyVn', annual:'price_1UWLYtRpvhB9DoxST9SKSsrD' },
-    pk:      { semester:'price_1UWLZzRpvhB9DoxSnNtq7WQ0', annual:'price_1UWLb5RpvhB9DoxS8GdtuLV2' },
-    calc:    { semester:'price_1UWLTaRpvhB9DoxSrS1POCog', annual:'price_1UWLUWRpvhB9DoxSA9ByiqFt' },
-    rx:      { semester:'price_1UWLcKRpvhB9DoxSR2YleSg6', annual:'price_1UWLdNRpvhB9DoxSO03Gs2Tb' },
-    biochem:   { semester:'price_1UpXB8RpvhB9DoxS71NfF9f1', annual:'price_1UpXBjRpvhB9DoxSO69LG6vL' },
-    actionadv: { semester:'price_1UpXCGRpvhB9DoxSA8POXMZ6', annual:'price_1UpXCkRpvhB9DoxSPooybePb' },
-    law:       { semester:'price_1UpXDuRpvhB9DoxSblra7WRf', annual:'price_1UpXEORpvhB9DoxSLgDzBhUS' },
-    all:     { semester:'price_1UpXGyRpvhB9DoxSAn4oylg4', annual:'price_1UpXI2RpvhB9DoxS7z0W7yXR' }
+    dosage:  { semester:'price_1UqcBZRpvhB9DoxSIypNVNHW', annual:'price_1UqcB8RpvhB9DoxS9Pl2MZmL' },
+    therapy: { semester:'price_1Uqc9URpvhB9DoxSGhdOXS31', annual:'price_1Uqc8qRpvhB9DoxSs9UQ2wZV' },
+    action:  { semester:'price_1Uqc8NRpvhB9DoxS7qFlT5qT', annual:'price_1Uqc7qRpvhB9DoxSvF3ZFVJH' },
+    pk:      { semester:'price_1Uqc7GRpvhB9DoxSTykyx286', annual:'price_1Uqc6bRpvhB9DoxStWXDoDfc' },
+    calc:    { semester:'price_1UqcAVRpvhB9DoxS0l896IH5', annual:'price_1UqcA0RpvhB9DoxS5qDKDlyZ' },
+    rx:      { semester:'price_1Uqc61RpvhB9DoxSPWb0MyMp', annual:'price_1Uqc5SRpvhB9DoxSNihYr7Im' },
+    biochem:   { semester:'price_1Uqc4hRpvhB9DoxS6EySbHOi', annual:'price_1Uqc4ERpvhB9DoxSYIEspLEm' },
+    actionadv: { semester:'price_1UqcDDRpvhB9DoxSw7b0yazd', annual:'price_1UqcE0RpvhB9DoxS8osZ3As9' },
+    law:       { semester:'price_1Uqc3nRpvhB9DoxSwESoBq0w', annual:'price_1Uqc3LRpvhB9DoxSd1zr9e7o' },
+    all:     { semester:'price_1Uqc21RpvhB9DoxSl2NHMjn0', annual:'price_1Uqc1ZRpvhB9DoxSlmEO5mvx' }
   }
 };
 const TEST = /[?&]test=1\b/.test(location.search);
