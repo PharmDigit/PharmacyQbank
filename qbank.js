@@ -771,7 +771,8 @@ function openAccount(){
   $('acBeta').onclick=openBeta;
 }
 function openBeta(){
-  modal(`<h2 id="mdTitle">Redeem a beta code</h2><p class="small">A beta code gives free access to all PharmDigit apps and question banks for a limited time.</p>
+  modal(`<h2 id="mdTitle">Redeem a beta code</h2><p class="small">A beta code is a special code from PharmDigit that gives you free access for a limited time. Your code decides which apps and question banks are included.</p>
+    <p class="small" style="border-left:3px solid #d97706;padding:2px 0 2px 12px;margin:10px 0 14px"><b>This is not a coupon or discount code.</b> To use a coupon code, choose a plan first. You can enter the code in the <b>Discount code</b> box before you enter your payment information.</p>
     <label class="field">Beta code<input id="bCode" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="40"></label>
     <div class="err" id="bErr" role="alert"></div>
     <div class="actions"><button class="btn primary" id="bGo">Redeem code</button></div>`);
